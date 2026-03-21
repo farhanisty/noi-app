@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.farhanisty.noi.ui.screen.subject.Subject
+import com.farhanisty.noi.ui.screen.subject.TopAppBarWithButton
 import com.farhanisty.noi.ui.theme.NoiTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,11 +21,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NoiTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                Scaffold(
+                    topBar = {
+                        TopAppBarWithButton()
+                    },
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    Subject()
                 }
             }
         }

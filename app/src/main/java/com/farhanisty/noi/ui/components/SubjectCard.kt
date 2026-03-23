@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -25,12 +24,12 @@ import com.farhanisty.noi.ui.screen.subject.SubjectState
 import com.farhanisty.noi.ui.theme.dark
 
 @Composable
-fun SubjectCard(subjectState: SubjectState, primaryColor: Color, hintColor: Color) {
+fun SubjectCard(subjectState: SubjectState) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(primaryColor)
+            .background(subjectState.color)
             .padding(16.dp)
     ) {
         Column(
@@ -64,88 +63,93 @@ fun SubjectCard(subjectState: SubjectState, primaryColor: Color, hintColor: Colo
         }
         HorizontalDivider(
             thickness = 2.dp,
-            color = hintColor,
+            color = subjectState.hintColor,
             modifier = Modifier
                 .padding(vertical = 8.dp)
         )
 
-        Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        BottomSubjectCard(subjectState)
+    }
+}
+
+@Composable
+fun BottomSubjectCard(subjectState: SubjectState) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
         ) {
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
+            Text(
+                "${subjectState.subject.credits} SKS",
+                fontFamily = FontFamily(Font(R.font.poppins_light)),
+                fontSize = 12.sp,
+                color = dark
+            )
+
+            Text(
+                "Senin",
+                fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                fontSize = 24.sp,
+                letterSpacing = 0.04.em,
+                color = dark
+            )
+        }
+
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
                 Text(
-                    "${subjectState.subject.credits} SKS",
+                    "Mulai",
                     fontFamily = FontFamily(Font(R.font.poppins_light)),
                     fontSize = 12.sp,
                     color = dark
                 )
 
                 Text(
-                    "Senin",
+                    "07.00",
                     fontFamily = FontFamily(Font(R.font.poppins_medium)),
                     fontSize = 24.sp,
-                    letterSpacing = 0.04.em,
                     color = dark
                 )
             }
 
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(1000.dp))
+                    .background(subjectState.hintColor)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
-                Column {
-                    Text(
-                        "Mulai",
-                        fontFamily = FontFamily(Font(R.font.poppins_light)),
-                        fontSize = 12.sp,
-                        color = dark
-                    )
+                Text(
+                    "3 Jam 20 Menit",
+                    fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                    fontSize = 12.sp,
+                    color = dark
+                )
+            }
 
-                    Text(
-                        "07.00",
-                        fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                        fontSize = 24.sp,
-                        color = dark
-                    )
-                }
+            Column(
+                horizontalAlignment = Alignment.End
+            ) {
+                Text(
+                    "Selesai",
+                    fontFamily = FontFamily(Font(R.font.poppins_light)),
+                    fontSize = 12.sp,
+                    color = dark
+                )
 
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(1000.dp))
-                        .background(hintColor)
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    Text(
-                        "3 Jam 20 Menit",
-                        fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                        fontSize = 12.sp,
-                        color = dark
-                    )
-                }
-
-                Column(
-                    horizontalAlignment = Alignment.End
-                ) {
-                    Text(
-                        "Selesai",
-                        fontFamily = FontFamily(Font(R.font.poppins_light)),
-                        fontSize = 12.sp,
-                        color = dark
-                    )
-
-                    Text(
-                        "10.00",
-                        fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                        fontSize = 24.sp,
-                        color = dark
-                    )
-                }
+                Text(
+                    "10.00",
+                    fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                    fontSize = 24.sp,
+                    color = dark
+                )
             }
         }
     }

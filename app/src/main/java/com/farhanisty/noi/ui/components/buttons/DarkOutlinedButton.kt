@@ -1,4 +1,4 @@
-package com.farhanisty.noi.ui.components
+package com.farhanisty.noi.ui.components.buttons
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape

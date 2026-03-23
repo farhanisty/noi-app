@@ -6,6 +6,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class SubjectViewModel: ViewModel() {
-    private val _state = MutableStateFlow(SubjectScreenState(emptyList()))
+    private val _state = MutableStateFlow(subjectScreenState)
     val state: StateFlow<SubjectScreenState> = _state.asStateFlow()
 }

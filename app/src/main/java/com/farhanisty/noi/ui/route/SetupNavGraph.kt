@@ -1,0 +1,48 @@
+package com.farhanisty.noi.ui.route
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.navigation.compose.NavHost
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
+import com.farhanisty.noi.ui.screen.home.HomeScreen
+import com.farhanisty.noi.ui.screen.lecturer.LecturerScreen
+import com.farhanisty.noi.ui.screen.subject.SubjectScreen
+import com.farhanisty.noi.ui.screen.subject.SubjectViewModel
+import com.farhanisty.noi.ui.screen.task.TaskScreen
+import org.koin.androidx.compose.koinViewModel
+
+@Composable
+fun SetupNavGraph(navController: NavHostController) {
+    NavHost(
+        navController = navController,
+        startDestination = Screen.Home.route
+    ) {
+        composable(
+            route = Screen.Home.route
+        ) {
+            HomeScreen(navController)
+        }
+
+        composable(
+            route = Screen.Task.route
+        ) {
+            TaskScreen(navController)
+        }
+
+        composable(
+            route = Screen.Lecturer.route
+        ) {
+            LecturerScreen(navController)
+        }
+
+        composable(
+            route = Screen.Subject.route
+        ) {
+            val subjectViewModel: SubjectViewModel = koinViewModel()
+            val state by subjectViewModel.state.collectAsState()
+            SubjectScreen(navController, state)
+        }
+    }
+}

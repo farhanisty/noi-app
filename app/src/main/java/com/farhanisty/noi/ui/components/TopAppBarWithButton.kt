@@ -1,5 +1,6 @@
 package com.farhanisty.noi.ui.components
 
+import android.graphics.drawable.Icon
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -18,7 +19,10 @@ import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
 import com.farhanisty.noi.ui.theme.dark
 
 @Composable
-fun TopAppBarWithButton(onDrawerButtonClick: () -> Unit) {
+fun TopAppBarWithButton(
+    icon: @Composable () -> Unit,
+    rightSide: @Composable () -> Unit = {}
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -27,17 +31,8 @@ fun TopAppBarWithButton(onDrawerButtonClick: () -> Unit) {
             .statusBarsPadding()
             .padding(horizontal = 24.dp)
     ) {
-        Icon(
-            Icons.Default.Menu,
-            contentDescription = null,
-            modifier= Modifier
-                .size(24.dp)
-                .clickable {
-                    onDrawerButtonClick()
-                },
-            tint = dark,
-        )
+        icon()
 
-        DarkOutlinedButton("Tambah Matkul") { }
+        rightSide()
     }
 }

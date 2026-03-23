@@ -10,6 +10,8 @@ import com.farhanisty.noi.ui.screen.home.HomeScreen
 import com.farhanisty.noi.ui.screen.lecturer.LecturerScreen
 import com.farhanisty.noi.ui.screen.subject.SubjectScreen
 import com.farhanisty.noi.ui.screen.subject.SubjectViewModel
+import com.farhanisty.noi.ui.screen.subject.detail.SubjectDetailScreen
+import com.farhanisty.noi.ui.screen.subject.subjectScreenState
 import com.farhanisty.noi.ui.screen.task.TaskScreen
 import org.koin.androidx.compose.koinViewModel
 
@@ -43,6 +45,17 @@ fun SetupNavGraph(navController: NavHostController) {
             val subjectViewModel: SubjectViewModel = koinViewModel()
             val state by subjectViewModel.state.collectAsState()
             SubjectScreen(navController, state)
+        }
+
+        composable(
+            route = Screen.SubjectDetail.route
+        ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id")
+            val subject = subjectScreenState.subjects[0]
+            SubjectDetailScreen(
+                navController,
+                subject
+            )
         }
     }
 }

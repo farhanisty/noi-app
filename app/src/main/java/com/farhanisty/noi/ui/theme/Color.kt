@@ -7,3 +7,5 @@ val Yellow = Color(0xFFFFF47E)
 
 val light = Color(0xFFFFFEF3)
 val dark = Color(0xFF1E1E1E)
+
+val Danger = Color(0xFFCF0101)

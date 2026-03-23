@@ -7,4 +7,5 @@ sealed class Screen(
     data object Subject: Screen("subject_screen")
     data object Task: Screen("task_screen")
     data object Lecturer: Screen("lecturer_screen")
+    data object SubjectDetail: Screen("detail_subject_screen/{id}")
 }

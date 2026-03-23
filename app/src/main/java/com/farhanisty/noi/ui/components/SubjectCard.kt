@@ -1,6 +1,7 @@
 package com.farhanisty.noi.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,12 +25,15 @@ import com.farhanisty.noi.ui.screen.subject.SubjectState
 import com.farhanisty.noi.ui.theme.dark
 
 @Composable
-fun SubjectCard(subjectState: SubjectState) {
+fun SubjectCard(subjectState: SubjectState, onSubjectClick: () -> Unit = {}) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
             .background(subjectState.color)
+            .clickable {
+                onSubjectClick()
+            }
             .padding(16.dp)
     ) {
         Column(

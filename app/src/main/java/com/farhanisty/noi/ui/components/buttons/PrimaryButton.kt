@@ -7,6 +7,7 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -17,7 +18,7 @@ import com.farhanisty.noi.ui.theme.dark
 import com.farhanisty.noi.ui.theme.light
 
 @Composable
-fun PrimaryButton(text: String ,onClick: () -> Unit) {
+fun PrimaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         border = BorderStroke(0.dp, dark),
@@ -31,7 +32,8 @@ fun PrimaryButton(text: String ,onClick: () -> Unit) {
             containerColor = Pink,
             disabledContentColor = Pink,
             disabledContainerColor = Pink
-        )
+        ),
+        modifier = modifier
     ) {
         Text(
             text,

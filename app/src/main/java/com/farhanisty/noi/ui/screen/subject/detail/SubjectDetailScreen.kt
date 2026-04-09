@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -111,7 +113,7 @@ fun SubjectDetailScreen(navHostController: NavHostController,subjectState: Subje
                         )
                     },
                     rightSide = {
-                        DarkOutlinedButton("Tambah Matkul") { }
+                        DarkOutlinedButton("Kelola") { }
                     }
                 )
             }
@@ -124,7 +126,7 @@ fun SubjectDetailScreen(navHostController: NavHostController,subjectState: Subje
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
                         .clip(RoundedCornerShape(topStart=12.dp, topEnd = 12.dp))
-                        .background(subjectState.color)
+                        .background(subjectState.subject.color)
                         .padding(horizontal = 16.dp, vertical = 24.dp)
                 ) {
                     Text(
@@ -159,11 +161,13 @@ fun SubjectDetailScreen(navHostController: NavHostController,subjectState: Subje
                     Divider(
                         color = dark
                     )
-                        BottomSubjectCard(subjectState)
+                        BottomSubjectCard(subjectState.subject)
                     Divider(
                         color = dark
                     )
                 }
+
+                Spacer(Modifier.height(36.dp))
 
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -315,6 +319,8 @@ fun SubjectDetailScreen(navHostController: NavHostController,subjectState: Subje
                         color = dark
                     )
                 }
+
+                Spacer(Modifier.height(100.dp))
 
                 Row(
                     horizontalArrangement = Arrangement.End,

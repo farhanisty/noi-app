@@ -94,7 +94,7 @@ fun SubjectScreen(navHostController: NavHostController, subjectScreenState: Subj
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier=Modifier
                     .padding(innerPadding)
-                    .padding(horizontal = 24.dp, vertical = 12.dp)
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
                 item {
                     Column(
@@ -131,7 +131,7 @@ fun SubjectScreen(navHostController: NavHostController, subjectScreenState: Subj
                 }
 
                 items(subjectScreenState.subjects) { subject ->
-                    SubjectCard(subject, onSubjectClick = {
+                    SubjectCard(subject.subject, onSubjectClick = {
                         navHostController.navigate("detail_subject_screen/1")
                     })
                 }
@@ -151,7 +151,7 @@ private fun SubjectPreview() {
         Scaffold { innerPadding ->
             SubjectScreen(
                 navHostController,
-                SubjectScreenState(emptyList())
+                SubjectScreenState(subjects = subjectScreenState.subjects)
             )
         }
     }

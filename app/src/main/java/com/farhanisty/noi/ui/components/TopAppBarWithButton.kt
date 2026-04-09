@@ -29,7 +29,7 @@ fun TopAppBarWithButton(
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = 16.dp)
     ) {
         icon()
 

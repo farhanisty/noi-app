@@ -31,6 +31,8 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Divider
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -57,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.farhanisty.noi.R
+import com.farhanisty.noi.ui.components.NoiNavigationDrawer
 import com.farhanisty.noi.ui.components.TopAppBarWithButton
 import com.farhanisty.noi.ui.components.buttons.AncentButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
@@ -69,13 +72,23 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun CreateSubjectScreen(navHostController: NavHostController) {
-    var isSelectLecturer by remember { mutableStateOf(false) }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet {
+                NoiNavigationDrawer(
+                    navHostController = navHostController,
+                    onCloseNavigation =
+                        {
+                            scope.launch {
+                                drawerState.close()
+                            }
+                        })
+            }
+        }
     ) {
         Scaffold(
             topBar = {
@@ -107,78 +120,82 @@ fun CreateSubjectScreen(navHostController: NavHostController) {
                     .padding(innerPadding)
                     .padding(vertical = 16.dp)
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(100.dp))
-                            .border(2.dp, dark, RoundedCornerShape(1000.dp))
-                            .size(24.dp)
-                            .background(Color(0xFFCADBFF))
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(100.dp))
-                            .size(24.dp)
-                            .background(Color(0xFFF4C2E7))
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(100.dp))
-                            .size(24.dp)
-                            .background(Color(0xFFCAFFE0))
-                    )
-                }
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(32.dp),
                     modifier = Modifier
                         .padding(horizontal = 16.dp)
                 ) {
-                    TextField(
-                        value = "",
-                        placeholder = {
-                            Text(
-                                "Mata Kuliah",
-                                color = Color(0x99676C72),
-                                fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                                fontSize = 12.sp
-                            )
-                        },
-                        onValueChange = {},
-                        colors = TextFieldDefaults.colors(
-                            focusedTextColor = Color.Transparent,
-                            unfocusedContainerColor = Color.Transparent,
-                            disabledContainerColor = Color.Transparent
-                        ),
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                    )
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(100.dp))
+                                .border(2.dp, dark, RoundedCornerShape(1000.dp))
+                                .size(24.dp)
+                                .background(Color(0xFFCADBFF))
+                        )
 
-                    TextField(
-                        value = "",
-                        placeholder = {
-                            Text(
-                                "Ruang",
-                                color = Color(0x99676C72),
-                                fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                                fontSize = 12.sp
-                            )
-                        },
-                        onValueChange = {},
-                        colors = TextFieldDefaults.colors(
-                            focusedTextColor = Color.Transparent,
-                            unfocusedContainerColor = Color.Transparent,
-                            disabledContainerColor = Color.Transparent
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                    )
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(100.dp))
+                                .size(24.dp)
+                                .background(Color(0xFFF4C2E7))
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(100.dp))
+                                .size(24.dp)
+                                .background(Color(0xFFCAFFE0))
+                        )
+                    }
+
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        TextField(
+                            value = "",
+                            placeholder = {
+                                Text(
+                                    "Mata Kuliah",
+                                    color = Color(0x99676C72),
+                                    fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                                    fontSize = 12.sp
+                                )
+                            },
+                            onValueChange = {},
+                            colors = TextFieldDefaults.colors(
+                                focusedTextColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                        )
+
+                        TextField(
+                            value = "",
+                            placeholder = {
+                                Text(
+                                    "Ruang",
+                                    color = Color(0x99676C72),
+                                    fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                                    fontSize = 12.sp
+                                )
+                            },
+                            onValueChange = {},
+                            colors = TextFieldDefaults.colors(
+                                focusedTextColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                        )
+                    }
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -273,35 +290,96 @@ fun CreateSubjectScreen(navHostController: NavHostController) {
                         }
                     }
 
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier
+                            .fillMaxWidth()
                     ) {
-                        Text(
-                            "Jam Mulai",
-                            color = dark,
-                            fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                            fontSize = 12.sp
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                "Jam Mulai",
+                                color = dark,
+                                fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                                fontSize = 12.sp
+                            )
+
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                var hour by remember { mutableStateOf(0) }
+                                var minute by remember { mutableStateOf(0) }
+
+                                NumberPicker(
+                                    range = 0..23,
+                                    selected = hour,
+                                    onSelectedChange = { hour = it }
+                                )
+
+                                NumberPicker(
+                                    range = 0..59,
+                                    selected = minute,
+                                    onSelectedChange = { minute = it }
+                                )
+                            }
+                        }
+
+                        TextField(
+                            value = "",
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Number
+                            ),
+                            placeholder = {
+                                Text(
+                                    "Durasi(m)",
+                                    color = Color(0x99676C72),
+                                    fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                                    fontSize = 12.sp
+                                )
+                            },
+                            onValueChange = {},
+                            colors = TextFieldDefaults.colors(
+                                focusedTextColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent
+                            ),
+                            modifier = Modifier
+                                .width(100.dp)
                         )
 
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            var hour by remember { mutableStateOf(0) }
-                            var minute by remember { mutableStateOf(0) }
-
-                            NumberPicker(
-                                range = 0..23,
-                                selected = hour,
-                                onSelectedChange = { hour = it }
+                            Text(
+                                "Jam Selesai",
+                                color = dark,
+                                fontFamily = FontFamily(Font(R.font.poppins_medium)),
+                                fontSize = 12.sp
                             )
 
-                            NumberPicker(
-                                range = 0..59,
-                                selected = minute,
-                                onSelectedChange = { minute = it }
-                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                var hour by remember { mutableStateOf(0) }
+                                var minute by remember { mutableStateOf(0) }
+
+                                NumberPicker(
+                                    range = 0..23,
+                                    selected = hour,
+                                    onSelectedChange = { hour = it }
+                                )
+
+                                NumberPicker(
+                                    range = 0..59,
+                                    selected = minute,
+                                    onSelectedChange = { minute = it }
+                                )
+                            }
                         }
                     }
+
+
 
                     FlowRow (
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -344,11 +422,7 @@ fun CreateSubjectScreen(navHostController: NavHostController) {
                         }
 
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier
-                                .clickable {
-                                    isSelectLecturer = true
-                                }
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Icon(Icons.Default.Person, contentDescription = null)
 
@@ -371,35 +445,9 @@ fun CreateSubjectScreen(navHostController: NavHostController) {
                 }
             }
         }
-
-        if(isSelectLecturer) {
-            Scaffold(
-                topBar = {
-                    TopAppBarWithButton(
-                        icon = {
-                            Icon(
-                                Icons.Default.Close,
-                                contentDescription = null,
-                                modifier= Modifier
-                                    .size(24.dp)
-                                    .clickable {
-                                        isSelectLecturer = false
-                                    },
-                                tint = dark,
-                            )
-                        }
-                    )
-                }
-            ) { innerPadding ->
-                Column(
-                    modifier = Modifier
-                        .padding(innerPadding)
-                ) {
-                    Text("hello world")
-                }
-            }
-        }
     }
+
+
 
 }
 

@@ -9,8 +9,6 @@ import com.farhanisty.noi.model.schedule.TimeModel
 
 data class SubjectState(
     val subject: SubjectModel,
-    val color: Color,
-    val hintColor: Color
 )
 
 data class SubjectScreenState(
@@ -29,10 +27,10 @@ val subjectScreenState = SubjectScreenState(
                     day = Day.MONDAY,
                     startTime = TimeModel(7,0),
                     endTime = TimeModel(10,0)
-                )
+                ),
+                color = Color(0XFFF4C2E7),
+                hintColor = Color(0xFFFFDDF6)
             ),
-            color = Color(0XFFF4C2E7),
-            hintColor = Color(0xFFFFDDF6)
         )
     )
 )

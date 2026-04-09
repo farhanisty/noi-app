@@ -1,5 +1,7 @@
 package com.farhanisty.noi.model.schedule
 
+import androidx.compose.ui.graphics.Color
+
 enum class Day {
     MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -15,22 +16,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.farhanisty.noi.R
+import com.farhanisty.noi.model.SubjectModel
 import com.farhanisty.noi.ui.screen.subject.SubjectState
 import com.farhanisty.noi.ui.theme.dark
 
 @Composable
-fun SubjectCard(subjectState: SubjectState, onSubjectClick: () -> Unit = {}) {
+fun SubjectCard(subjectModel: SubjectModel, onSubjectClick: () -> Unit = {}) {
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(subjectState.color)
+            .background(subjectModel.color)
             .clickable {
                 onSubjectClick()
             }
@@ -40,7 +43,7 @@ fun SubjectCard(subjectState: SubjectState, onSubjectClick: () -> Unit = {}) {
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                subjectState.subject.name,
+                subjectModel.name,
                 fontFamily = FontFamily(Font(R.font.poppins_medium)),
                 fontSize = 36.sp,
                 letterSpacing = -(0.05.em),
@@ -53,13 +56,13 @@ fun SubjectCard(subjectState: SubjectState, onSubjectClick: () -> Unit = {}) {
                     .fillMaxWidth()
             ) {
                 Text(
-                    subjectState.subject.lecturer.name,
+                    subjectModel.lecturer.name,
                     fontFamily = FontFamily(Font(R.font.poppins_extralight)),
                     fontSize = 12.sp,
                 )
 
                 Text(
-                    subjectState.subject.classRoom,
+                    subjectModel.classRoom,
                     fontFamily = FontFamily(Font(R.font.poppins_light)),
                     fontSize = 12.sp,
                 )
@@ -67,17 +70,44 @@ fun SubjectCard(subjectState: SubjectState, onSubjectClick: () -> Unit = {}) {
         }
         HorizontalDivider(
             thickness = 2.dp,
-            color = subjectState.hintColor,
+            color = subjectModel.hintColor,
             modifier = Modifier
                 .padding(vertical = 8.dp)
         )
 
-        BottomSubjectCard(subjectState)
+        BottomSubjectCard(subjectModel)
     }
 }
 
 @Composable
-fun BottomSubjectCard(subjectState: SubjectState) {
+fun SimpleSubjectCard(subjectModel: SubjectModel, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(subjectModel.hintColor)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(12.dp)
+                .clip(RoundedCornerShape(1000.dp))
+                .background(subjectModel.color)
+        )
+
+        Text(
+            subjectModel.name,
+            fontFamily = FontFamily(Font(R.font.poppins_regular)),
+            fontSize = 10.sp,
+            color = dark
+        )
+    }
+}
+
+@Composable
+fun BottomSubjectCard(subjectModel: SubjectModel) {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -88,7 +118,7 @@ fun BottomSubjectCard(subjectState: SubjectState) {
                 .fillMaxWidth()
         ) {
             Text(
-                "${subjectState.subject.credits} SKS",
+                "${subjectModel.credits} SKS",
                 fontFamily = FontFamily(Font(R.font.poppins_light)),
                 fontSize = 12.sp,
                 color = dark
@@ -127,7 +157,7 @@ fun BottomSubjectCard(subjectState: SubjectState) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(1000.dp))
-                    .background(subjectState.hintColor)
+                    .background(subjectModel.hintColor)
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
                 Text(

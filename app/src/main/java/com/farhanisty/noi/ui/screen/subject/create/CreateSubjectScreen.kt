@@ -60,6 +60,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.farhanisty.noi.R
 import com.farhanisty.noi.ui.components.NoiNavigationDrawer
+import com.farhanisty.noi.ui.components.NumberPicker
 import com.farhanisty.noi.ui.components.TopAppBarWithButton
 import com.farhanisty.noi.ui.components.buttons.AncentButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
@@ -444,73 +445,6 @@ fun CreateSubjectScreen(navHostController: NavHostController) {
                     }
                 }
             }
-        }
-    }
-
-
-
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-fun NumberPicker(
-    range: IntRange,
-    selected: Int,
-    onSelectedChange: (Int) -> Unit
-) {
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = selected)
-    val flingBehavior = rememberSnapFlingBehavior(listState)
-
-    var selectedIndex by remember { mutableStateOf(selected) }
-
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.layoutInfo.visibleItemsInfo }
-            .collect { visibleItems ->
-                val center = visibleItems.minByOrNull {
-                    kotlin.math.abs(
-                        (it.offset + it.size / 2) -
-                                (listState.layoutInfo.viewportEndOffset / 2)
-                    )
-                }
-
-                center?.let {
-                    val value = range.elementAt(it.index)
-                    selectedIndex = it.index
-                    onSelectedChange(value)
-                }
-            }
-    }
-
-    Box(
-        modifier = Modifier
-            .height(30.dp)
-            .width(30.dp)
-    ) {
-        LazyColumn(
-            state = listState,
-            flingBehavior = flingBehavior,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxSize()
-        ) {
-            itemsIndexed(range.toList()) { index, number ->
-                Text(
-                    text = number.toString().padStart(2, '0'),
-                    fontSize = 12.sp,
-                    fontFamily = FontFamily(Font(R.font.poppins_medium)),
-                    modifier = Modifier
-                        .clickable {
-                            onSelectedChange(number)
-                        }
-                )
-            }
-        }
-
-        Column(
-            modifier = Modifier.matchParentSize(),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            Divider(thickness = 1.dp, color = dark)
-            Divider(thickness = 1.dp, color = dark)
         }
     }
 }

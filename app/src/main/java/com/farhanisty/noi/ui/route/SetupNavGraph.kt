@@ -8,6 +8,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.farhanisty.noi.ui.screen.home.HomeScreen
 import com.farhanisty.noi.ui.screen.lecturer.LecturerScreen
+import com.farhanisty.noi.ui.screen.lecturer.contact.AddLecturerContactScreen
+import com.farhanisty.noi.ui.screen.lecturer.create.CreateLecturerScreen
+import com.farhanisty.noi.ui.screen.lecturer.detail.LecturerDetailScreen
+import com.farhanisty.noi.ui.screen.lecturer.edit.EditLecturerScreen
 import com.farhanisty.noi.ui.screen.subject.SubjectScreen
 import com.farhanisty.noi.ui.screen.subject.SubjectViewModel
 import com.farhanisty.noi.ui.screen.subject.create.CreateSubjectScreen
@@ -38,6 +42,30 @@ fun SetupNavGraph(navController: NavHostController) {
             route = Screen.Lecturer.route
         ) {
             LecturerScreen(navController)
+        }
+
+        composable(
+            route = Screen.CreateLecturer.route
+        ) {
+            CreateLecturerScreen(navController)
+        }
+
+        composable(
+            route = Screen.LecturerDetail.route
+        ) { backStackEntry ->
+            LecturerDetailScreen(navController)
+        }
+
+        composable(
+            route = Screen.EditLecturer.route
+        ) { backStackEntry ->
+            EditLecturerScreen(navController)
+        }
+
+        composable(
+            route = Screen.AddLecturerContact.route
+        ) { backStackEntry ->
+            AddLecturerContactScreen(navController)
         }
 
         composable(

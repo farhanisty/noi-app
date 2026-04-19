@@ -1,10 +1,12 @@
 package com.farhanisty.noi.ui.screen.lecturer.create
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -35,14 +37,20 @@ import com.farhanisty.noi.ui.theme.dark
 fun CreateLecturerScreen(navHostController: NavHostController, modifier: Modifier = Modifier) {
     Scaffold(
         topBar = {
-            Row {
-                IconButton(
-                    onClick = {
-                        navHostController.popBackStack()
-                    },
-                ) {
-                    Icon(Icons.Default.Close, contentDescription = null)
-                }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(16.dp)
+            ) {
+                Icon(
+                    Icons.Default.Close,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .clickable {
+                            navHostController.popBackStack()
+                        }
+                )
             }
         }
     ) { innerPadding ->

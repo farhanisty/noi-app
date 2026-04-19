@@ -47,6 +47,7 @@ import com.farhanisty.noi.ui.components.SearchBar
 import com.farhanisty.noi.ui.components.TopAppBarWithButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
 import com.farhanisty.noi.ui.components.buttons.PrimaryButton
+import com.farhanisty.noi.ui.route.Screen
 import com.farhanisty.noi.ui.theme.NoiTheme
 import com.farhanisty.noi.ui.theme.dark
 import kotlinx.coroutines.launch
@@ -96,7 +97,9 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
                         )
                     },
                     rightSide = {
-                        DarkOutlinedButton("Tambah Dosen") { }
+                        DarkOutlinedButton("Tambah Dosen") {
+                            navHostController.navigate(Screen.CreateLecturer.route)
+                        }
                     }
                 )
             }
@@ -139,7 +142,11 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
 
                 items(lecturers) { lecturer ->
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier
+                            .clickable{
+                                navHostController.navigate("lecturer_detail_screen/1")
+                            }
                     ) {
                         Text(
                             lecturer,
@@ -220,8 +227,6 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
 private fun LecturerScreenPreview() {
     val navHostController = rememberNavController()
     NoiTheme {
-        Scaffold { innerPadding ->
-            LecturerScreen(navHostController)
-        }
+        LecturerScreen(navHostController)
     }
 }

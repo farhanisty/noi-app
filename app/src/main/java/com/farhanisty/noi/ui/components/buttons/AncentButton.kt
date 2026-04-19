@@ -7,6 +7,7 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,7 +20,7 @@ import com.farhanisty.noi.ui.theme.dark
 import com.farhanisty.noi.ui.theme.light
 
 @Composable
-fun AncentButton(text: String ,onClick: () -> Unit) {
+fun AncentButton(text: String , modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     OutlinedButton(
         onClick = onClick,
         border = BorderStroke(0.dp, dark),
@@ -33,7 +34,8 @@ fun AncentButton(text: String ,onClick: () -> Unit) {
             containerColor = Yellow,
             disabledContentColor = Yellow,
             disabledContainerColor = Yellow
-        )
+        ),
+        modifier = modifier
     ) {
         Text(
             text,

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.farhanisty.noi.R
+import com.farhanisty.noi.model.LecturerModel
 import com.farhanisty.noi.ui.components.buttons.PrimaryButton
 import com.farhanisty.noi.ui.components.inputs.BasicTextField
 import com.farhanisty.noi.ui.core.SubmitFormState
@@ -117,7 +118,7 @@ fun CreateLecturerScreen(
                     ) {}
                 }
                 is SubmitFormState.Success -> {
-                    navHostController.navigate("lecturer_detail_screen/1") {
+                    navHostController.navigate("lecturer_detail_screen/${(state.submitState as SubmitFormState.Success<LecturerModel>).data.id}") {
                         popUpTo(navHostController.currentDestination?.id ?: return@navigate) {
                             inclusive = true
                         }

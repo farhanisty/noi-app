@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,7 +37,8 @@ fun SearchBar(value: String, placeholder: String, setValue: (String) -> Unit) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
                     .border(1.dp, dark, RoundedCornerShape(16.dp))
-                    .padding(8.dp)
+                    .padding(8.dp),
+                contentAlignment = Alignment.CenterStart
             ) {
                 innerTextField()
 
@@ -59,6 +61,27 @@ fun SearchBar(value: String, placeholder: String, setValue: (String) -> Unit) {
                             fontSize = 16.sp,
                             letterSpacing = -(0.06.em),
                             color = Color(0xFF676C72)
+                        )
+                    }
+                } else {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.Default.Search,
+                            contentDescription = null,
+                            tint = Color.Transparent,
+                            modifier= Modifier
+                                .size(20.dp)
+                        )
+
+                        Text(
+                            placeholder,
+                            fontFamily = FontFamily(Font(R.font.poppins_regular)),
+                            fontSize = 16.sp,
+                            letterSpacing = -(0.06.em),
+                            color = Color.Transparent
                         )
                     }
                 }

@@ -59,12 +59,15 @@ fun EditTaskScreen(navHostController: NavHostController, modifier: Modifier = Mo
                     Icons.Default.Close,
                     contentDescription = null,
                     modifier = Modifier
+                        .clickable(enabled = true) {
+                            navHostController.popBackStack()
+                        }
                 )
 
                 DarkOutlinedButton(
                     text = "Hapus Tugas"
                 ) {
-                    navHostController.navigate(Screen.Lecturer.route)
+                    navHostController.navigate(Screen.Task.route)
                 }
             }
         }
@@ -242,7 +245,9 @@ fun EditTaskScreen(navHostController: NavHostController, modifier: Modifier = Mo
                 "Simpan Tugas",
                 modifier = Modifier
                     .fillMaxWidth()
-            ) { }
+            ) {
+                navHostController.popBackStack()
+            }
         }
     }
 }

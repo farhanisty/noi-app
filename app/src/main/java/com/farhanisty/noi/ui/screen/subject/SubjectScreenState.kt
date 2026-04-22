@@ -19,10 +19,11 @@ val subjectScreenState = SubjectScreenState(
     subjects = listOf(
         SubjectState(
             subject = SubjectModel(
+                id = "1",
                 name = "Bahasa Indonesia",
                 credits = 3,
                 classRoom = "Patt 3 3b",
-                lecturer = LecturerModel("Hermanto S.pd"),
+                lecturer = LecturerModel("1", "Hermanto S.pd"),
                 schedule = ScheduleModel(
                     day = Day.MONDAY,
                     startTime = TimeModel(7,0),

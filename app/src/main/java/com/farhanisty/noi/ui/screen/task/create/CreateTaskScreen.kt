@@ -38,6 +38,7 @@ import com.farhanisty.noi.ui.components.SimpleSubjectCard
 import com.farhanisty.noi.ui.components.buttons.AncentButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
 import com.farhanisty.noi.ui.components.buttons.PrimaryButton
+import com.farhanisty.noi.ui.route.Screen
 import com.farhanisty.noi.ui.screen.subject.subjectScreenState
 import com.farhanisty.noi.ui.theme.NoiTheme
 import com.farhanisty.noi.ui.theme.dark
@@ -54,7 +55,11 @@ fun CreateTaskScreen(navHostController: NavHostController, modifier: Modifier = 
             ) {
                 Icon(
                     Icons.Default.Close,
-                    contentDescription = null
+                    contentDescription = null,
+                    modifier = Modifier
+                        .clickable(enabled = true) {
+                            navHostController.popBackStack()
+                        }
                 )
             }
         }
@@ -232,7 +237,9 @@ fun CreateTaskScreen(navHostController: NavHostController, modifier: Modifier = 
                 "Tambah Tugas",
                 modifier = Modifier
                     .fillMaxWidth()
-            ) { }
+            ) {
+                navHostController.navigate(Screen.TaskDetail.route)
+            }
         }
     }
 }

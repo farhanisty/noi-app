@@ -44,6 +44,7 @@ import androidx.navigation.compose.rememberNavController
 import com.farhanisty.noi.R
 import com.farhanisty.noi.ui.components.NoiNavigationDrawer
 import com.farhanisty.noi.ui.components.SearchBar
+import com.farhanisty.noi.ui.components.SimpleSubjectCard
 import com.farhanisty.noi.ui.components.TopAppBarWithButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
 import com.farhanisty.noi.ui.components.buttons.PrimaryButton
@@ -53,16 +54,14 @@ import com.farhanisty.noi.ui.theme.dark
 import kotlinx.coroutines.launch
 
 @Composable
-fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Modifier) {
-    var text by remember { mutableStateOf("") }
+fun LecturerScreen(
+    state: LecturerScreenState,
+    onEvent: (LecturerScreenEvent) -> Unit,
+    navHostController: NavHostController,
+    modifier: Modifier = Modifier
+) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-
-    val lecturers = listOf<String>(
-        "Heriyanto S.Kom M.Kom",
-        "Herlina Jayadianti",
-        "Danang Sutawijaya",
-    )
 
     ModalNavigationDrawer(
         drawerState = drawerState,
@@ -106,8 +105,7 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
         ) { innerPadding ->
             LazyColumn(
                 modifier = Modifier
-                    .padding(innerPadding),
-                verticalArrangement = Arrangement.spacedBy(24.dp),
+                    .padding(innerPadding)
             ) {
                 item {
                     Column(
@@ -123,16 +121,26 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
                             color = dark
                         )
 
-                        SearchBar(text, "Cari Dosen", { text = it })
+                        SearchBar(state.searchQuery, "Cari Dosen", {
+                            onEvent(LecturerScreenEvent.onSearchQueryChanged(it))
+                        })
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            PrimaryButton("Semua") { }
-                            DarkOutlinedButton("Hanya yang mengajar") { }
+                            state.filterLecturerList.forEach { filter ->
+                                if(filter == state.activeFilter) {
+                                    PrimaryButton(filter.label) { }
+                                } else {
+                                    DarkOutlinedButton(filter.label) {
+                                        onEvent(LecturerScreenEvent.onActiveFilterChanged(filter))
+                                    }
+                                }
+                            }
+
                         }
 
                         Text(
-                            "30 Dosen",
+                            "${state.lecturers.size} Dosen",
                             fontFamily = FontFamily(Font(R.font.poppins_extralight)),
                             letterSpacing = -(0.05.em),
                             fontSize = 12.sp
@@ -140,75 +148,26 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
                     }
                 }
 
-                items(lecturers) { lecturer ->
+                items(state.visibleLecturers) { lecturer ->
                     Column(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier
                             .clickable{
                                 navHostController.navigate("lecturer_detail_screen/1")
                             }
+                            .padding(top = 24.dp)
                     ) {
                         Text(
-                            lecturer,
+                            lecturer.lecturer.name,
                             fontFamily = FontFamily(Font(R.font.poppins_semibolditalic)),
                             fontSize = 20.sp,
                             color = dark,
                             modifier = Modifier
                                 .padding(horizontal = 16.dp)
                         )
-                        
-                        Column(
-                            modifier = Modifier
-                                .padding(horizontal = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(Color(0xFFF4C2E7))
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(12.dp)
-                                        .clip(RoundedCornerShape(1000.dp))
-                                        .background(Color(0xFFFFDDF6))
-                                )
 
-                                Text(
-                                    "Bahasa Indonesia",
-                                    fontFamily = FontFamily(Font(R.font.poppins_regular)),
-                                    fontSize = 10.sp,
-                                    color = dark
-                                )
-                            }
-
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(Color(0xFFCAFFE0))
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(12.dp)
-                                        .clip(RoundedCornerShape(1000.dp))
-                                        .background(Color(0xFFE4FFEF))
-                                )
-
-                                Text(
-                                    "PPKN",
-                                    fontFamily = FontFamily(Font(R.font.poppins_regular)),
-                                    fontSize = 10.sp,
-                                    color = dark
-                                )
-                            }
+                        lecturer.subjects.forEach { subject ->
+                            SimpleSubjectCard(subjectModel = subject, modifier = Modifier.padding(horizontal = 16.dp))
                         }
 
                         Divider(
@@ -227,6 +186,6 @@ fun LecturerScreen(navHostController: NavHostController, modifier: Modifier = Mo
 private fun LecturerScreenPreview() {
     val navHostController = rememberNavController()
     NoiTheme {
-        LecturerScreen(navHostController)
+        LecturerScreen(lecturerScreenState, {}, navHostController)
     }
 }

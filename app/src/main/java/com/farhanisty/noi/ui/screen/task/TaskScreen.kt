@@ -52,6 +52,7 @@ import com.farhanisty.noi.ui.components.SearchBar
 import com.farhanisty.noi.ui.components.SimpleSubjectCard
 import com.farhanisty.noi.ui.components.TopAppBarWithButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
+import com.farhanisty.noi.ui.route.Screen
 import com.farhanisty.noi.ui.theme.Danger
 import com.farhanisty.noi.ui.theme.NoiTheme
 import com.farhanisty.noi.ui.theme.Pink
@@ -103,7 +104,9 @@ fun TaskScreen(navHostController: NavHostController, modifier: Modifier = Modifi
                         )
                     },
                     rightSide = {
-                        DarkOutlinedButton("Tambah Tugas") { }
+                        DarkOutlinedButton("Tambah Tugas") {
+                            navHostController.navigate(Screen.CreateTask.route)
+                        }
                     }
                 )
             }

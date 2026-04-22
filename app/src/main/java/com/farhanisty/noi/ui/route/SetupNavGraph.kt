@@ -8,6 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.farhanisty.noi.ui.screen.home.HomeScreen
 import com.farhanisty.noi.ui.screen.lecturer.LecturerScreen
+import com.farhanisty.noi.ui.screen.lecturer.LecturerViewModel
 import com.farhanisty.noi.ui.screen.lecturer.contact.AddLecturerContactScreen
 import com.farhanisty.noi.ui.screen.lecturer.create.CreateLecturerScreen
 import com.farhanisty.noi.ui.screen.lecturer.detail.LecturerDetailScreen
@@ -18,6 +19,9 @@ import com.farhanisty.noi.ui.screen.subject.create.CreateSubjectScreen
 import com.farhanisty.noi.ui.screen.subject.detail.SubjectDetailScreen
 import com.farhanisty.noi.ui.screen.subject.subjectScreenState
 import com.farhanisty.noi.ui.screen.task.TaskScreen
+import com.farhanisty.noi.ui.screen.task.create.CreateTaskScreen
+import com.farhanisty.noi.ui.screen.task.detail.TaskDetailScreen
+import com.farhanisty.noi.ui.screen.task.edit.EditTaskScreen
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -39,9 +43,30 @@ fun SetupNavGraph(navController: NavHostController) {
         }
 
         composable(
+            route = Screen.CreateTask.route
+        ) {
+            CreateTaskScreen(navController)
+        }
+
+        composable(
+            route = Screen.EditTask.route
+        ) {
+            EditTaskScreen(navController)
+        }
+
+        composable(
+            route = Screen.TaskDetail.route
+        ) {
+            TaskDetailScreen(navController)
+        }
+
+        composable(
             route = Screen.Lecturer.route
         ) {
-            LecturerScreen(navController)
+            val lecturerViewModel = koinViewModel<LecturerViewModel>()
+            val state by lecturerViewModel.state.collectAsState()
+
+            LecturerScreen(state, lecturerViewModel::onEvent, navController)
         }
 
         composable(

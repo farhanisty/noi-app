@@ -41,6 +41,14 @@ class LecturerViewModel(
                     )
                 }
             }
+
+            is LecturerScreenEvent.setDrawerStatus -> {
+                _state.update {
+                    it.copy(
+                        isDrawerOpen = lecturerScreenEvent.status
+                    )
+                }
+            }
         }
     }
 }

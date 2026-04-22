@@ -1,17 +1,13 @@
 package com.farhanisty.noi.ui.screen.lecturer
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Divider
@@ -19,19 +15,11 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -51,7 +39,6 @@ import com.farhanisty.noi.ui.components.buttons.PrimaryButton
 import com.farhanisty.noi.ui.route.Screen
 import com.farhanisty.noi.ui.theme.NoiTheme
 import com.farhanisty.noi.ui.theme.dark
-import kotlinx.coroutines.launch
 
 @Composable
 fun LecturerScreen(
@@ -60,21 +47,23 @@ fun LecturerScreen(
     navHostController: NavHostController,
     modifier: Modifier = Modifier
 ) {
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
-
     ModalNavigationDrawer(
-        drawerState = drawerState,
+        drawerState = rememberDrawerState(
+            if(state.isDrawerOpen) {
+                DrawerValue.Open
+            } else {
+                DrawerValue.Closed
+            }
+        ),
         drawerContent = {
             ModalDrawerSheet {
                 NoiNavigationDrawer(
                     navHostController = navHostController,
                     onCloseNavigation =
                         {
-                            scope.launch {
-                                drawerState.close()
-                            }
-                        })
+                            onEvent(LecturerScreenEvent.setDrawerStatus(false))
+                        }
+                )
             }
         }
     ) {
@@ -88,9 +77,7 @@ fun LecturerScreen(
                             modifier= Modifier
                                 .size(24.dp)
                                 .clickable {
-                                    scope.launch {
-                                        drawerState.open()
-                                    }
+                                    onEvent(LecturerScreenEvent.setDrawerStatus(true))
                                 },
                             tint = dark,
                         )
@@ -140,7 +127,7 @@ fun LecturerScreen(
                         }
 
                         Text(
-                            "${state.lecturers.size} Dosen",
+                            "${state.visibleLecturers.size} Dosen",
                             fontFamily = FontFamily(Font(R.font.poppins_extralight)),
                             letterSpacing = -(0.05.em),
                             fontSize = 12.sp

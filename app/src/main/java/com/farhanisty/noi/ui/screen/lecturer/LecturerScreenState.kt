@@ -1,7 +1,8 @@
 package com.farhanisty.noi.ui.screen.lecturer
 
+import androidx.compose.material3.DrawerValue
 import com.farhanisty.noi.model.LecturerModel
-import com.farhanisty.noi.model.SubjectModel
+import com.farhanisty.noi.model.LecturerWithSubjectsModel
 import com.farhanisty.noi.model.contact.Contact
 import com.farhanisty.noi.model.contact.ContactType
 import com.farhanisty.noi.ui.screen.subject.subjectScreenState
@@ -11,22 +12,18 @@ enum class FilterLecturerOptions(val label: String){
     TEACHED("Hanya yang mengajar")
 }
 
-data class LecturerState (
-    val lecturer: LecturerModel,
-    val subjects: List<SubjectModel> = emptyList()
-)
-
 data class LecturerScreenState(
-    val lecturers: List<LecturerState>,
-    val visibleLecturers: List<LecturerState> = lecturers,
+    val lecturers: List<LecturerWithSubjectsModel>,
+    val visibleLecturers: List<LecturerWithSubjectsModel> = lecturers,
     var searchQuery: String = "",
     val filterLecturerList: List<FilterLecturerOptions> = FilterLecturerOptions.entries,
-    var activeFilter: FilterLecturerOptions = FilterLecturerOptions.ALL
+    var activeFilter: FilterLecturerOptions = FilterLecturerOptions.ALL,
+    var isDrawerOpen: Boolean = false
 )
 
 val lecturerScreenState = LecturerScreenState(
     lecturers = listOf(
-        LecturerState(
+        LecturerWithSubjectsModel(
             lecturer = LecturerModel(
                 "1",
                 "Bagus Lanang M.KOM",
@@ -41,7 +38,7 @@ val lecturerScreenState = LecturerScreenState(
             ),
             subjects = listOf(subjectScreenState.subjects[0].subject)
         ),
-        LecturerState(
+        LecturerWithSubjectsModel(
             lecturer = LecturerModel(
                 "2",
                 "Farhanisty",

@@ -1,10 +1,10 @@
 package com.farhanisty.noi.domain.usecase
 
 import com.farhanisty.noi.model.LecturerModel
+import com.farhanisty.noi.model.LecturerWithSubjectsModel
 import com.farhanisty.noi.model.contact.Contact
 import com.farhanisty.noi.model.contact.ContactType
 import com.farhanisty.noi.ui.screen.lecturer.FilterLecturerOptions
-import com.farhanisty.noi.ui.screen.lecturer.LecturerState
 import com.farhanisty.noi.ui.screen.subject.subjectScreenState
 import org.junit.Assert.*
 import org.junit.Before
@@ -12,13 +12,13 @@ import org.junit.Test
 
 class FilterLecturerUseCaseTest {
     private lateinit var filterLecturerUseCase: FilterLecturerUseCase
-    private lateinit var lecturersData: List<LecturerState>
+    private lateinit var lecturersData: List<LecturerWithSubjectsModel>
 
     @Before
     fun setUp() {
         filterLecturerUseCase = FilterLecturerUseCase()
         lecturersData = listOf(
-            LecturerState(
+            LecturerWithSubjectsModel(
                 lecturer = LecturerModel(
                     "1",
                     "Bagus Lanang M.KOM",
@@ -33,7 +33,7 @@ class FilterLecturerUseCaseTest {
                 ),
                 subjects = listOf(subjectScreenState.subjects[0].subject)
             ),
-            LecturerState(
+            LecturerWithSubjectsModel(
                 lecturer = LecturerModel(
                     "2",
                     "Farhanisty",
@@ -47,7 +47,7 @@ class FilterLecturerUseCaseTest {
                     )
                 )
             ),
-            LecturerState(
+            LecturerWithSubjectsModel(
                 lecturer = LecturerModel(
                     "3",
                     "Mbahonisty",

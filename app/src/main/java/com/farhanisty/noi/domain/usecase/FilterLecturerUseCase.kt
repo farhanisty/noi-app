@@ -1,14 +1,14 @@
 package com.farhanisty.noi.domain.usecase
 
+import com.farhanisty.noi.model.LecturerWithSubjectsModel
 import com.farhanisty.noi.ui.screen.lecturer.FilterLecturerOptions
-import com.farhanisty.noi.ui.screen.lecturer.LecturerState
 
 class FilterLecturerUseCase {
     fun execute(
-        lecturers: List<LecturerState>,
+        lecturers: List<LecturerWithSubjectsModel>,
         query: String,
         filter: FilterLecturerOptions
-    ): List<LecturerState> {
+    ): List<LecturerWithSubjectsModel> {
         val filteredBySearch = if(query.isBlank()) {
             lecturers
         } else {

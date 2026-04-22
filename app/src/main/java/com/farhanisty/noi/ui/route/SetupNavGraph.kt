@@ -11,6 +11,7 @@ import com.farhanisty.noi.ui.screen.lecturer.LecturerScreen
 import com.farhanisty.noi.ui.screen.lecturer.LecturerViewModel
 import com.farhanisty.noi.ui.screen.lecturer.contact.AddLecturerContactScreen
 import com.farhanisty.noi.ui.screen.lecturer.create.CreateLecturerScreen
+import com.farhanisty.noi.ui.screen.lecturer.create.CreateLecturerViewModel
 import com.farhanisty.noi.ui.screen.lecturer.detail.LecturerDetailScreen
 import com.farhanisty.noi.ui.screen.lecturer.edit.EditLecturerScreen
 import com.farhanisty.noi.ui.screen.subject.SubjectScreen
@@ -72,7 +73,9 @@ fun SetupNavGraph(navController: NavHostController) {
         composable(
             route = Screen.CreateLecturer.route
         ) {
-            CreateLecturerScreen(navController)
+            val createLecturerViewModel = koinViewModel<CreateLecturerViewModel>()
+            val state by createLecturerViewModel.state.collectAsState()
+            CreateLecturerScreen(state, createLecturerViewModel::onEvent, navController)
         }
 
         composable(

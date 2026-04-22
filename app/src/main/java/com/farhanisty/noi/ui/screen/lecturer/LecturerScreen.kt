@@ -19,6 +19,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
@@ -30,15 +32,18 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.farhanisty.noi.R
+import com.farhanisty.noi.model.LecturerWithSubjectsModel
 import com.farhanisty.noi.ui.components.NoiNavigationDrawer
 import com.farhanisty.noi.ui.components.SearchBar
 import com.farhanisty.noi.ui.components.SimpleSubjectCard
 import com.farhanisty.noi.ui.components.TopAppBarWithButton
 import com.farhanisty.noi.ui.components.buttons.DarkOutlinedButton
 import com.farhanisty.noi.ui.components.buttons.PrimaryButton
+import com.farhanisty.noi.ui.core.UiState
 import com.farhanisty.noi.ui.route.Screen
 import com.farhanisty.noi.ui.theme.NoiTheme
 import com.farhanisty.noi.ui.theme.dark
+import kotlinx.coroutines.launch
 
 @Composable
 fun LecturerScreen(
@@ -47,21 +52,24 @@ fun LecturerScreen(
     navHostController: NavHostController,
     modifier: Modifier = Modifier
 ) {
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        onEvent(LecturerScreenEvent.LoadLecturers)
+    }
+
     ModalNavigationDrawer(
-        drawerState = rememberDrawerState(
-            if(state.isDrawerOpen) {
-                DrawerValue.Open
-            } else {
-                DrawerValue.Closed
-            }
-        ),
+        drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
                 NoiNavigationDrawer(
                     navHostController = navHostController,
                     onCloseNavigation =
                         {
-                            onEvent(LecturerScreenEvent.setDrawerStatus(false))
+                            scope.launch {
+                                drawerState.close()
+                            }
                         }
                 )
             }
@@ -77,7 +85,9 @@ fun LecturerScreen(
                             modifier= Modifier
                                 .size(24.dp)
                                 .clickable {
-                                    onEvent(LecturerScreenEvent.setDrawerStatus(true))
+                                    scope.launch {
+                                        drawerState.open()
+                                    }
                                 },
                             tint = dark,
                         )
@@ -123,7 +133,6 @@ fun LecturerScreen(
                                     }
                                 }
                             }
-
                         }
 
                         Text(
@@ -132,35 +141,46 @@ fun LecturerScreen(
                             letterSpacing = -(0.05.em),
                             fontSize = 12.sp
                         )
+
+                        if(state.uiState is UiState.Loading) {
+                            Text("Loading Dek")
+                        } else if(state.uiState is UiState.Error) {
+                            Text("Error dek")
+                        }
                     }
                 }
 
-                items(state.visibleLecturers) { lecturer ->
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                        modifier = Modifier
-                            .clickable{
-                                navHostController.navigate("lecturer_detail_screen/1")
-                            }
-                            .padding(top = 24.dp)
-                    ) {
-                        Text(
-                            lecturer.lecturer.name,
-                            fontFamily = FontFamily(Font(R.font.poppins_semibolditalic)),
-                            fontSize = 20.sp,
-                            color = dark,
+                if(state.uiState is UiState.Success) {
+                    items(state.visibleLecturers) { lecturer ->
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
                             modifier = Modifier
-                                .padding(horizontal = 16.dp)
-                        )
+                                .clickable {
+                                    navHostController.navigate("lecturer_detail_screen/1")
+                                }
+                                .padding(top = 24.dp)
+                        ) {
+                            Text(
+                                lecturer.lecturer.name,
+                                fontFamily = FontFamily(Font(R.font.poppins_semibolditalic)),
+                                fontSize = 20.sp,
+                                color = dark,
+                                modifier = Modifier
+                                    .padding(horizontal = 16.dp)
+                            )
 
-                        lecturer.subjects.forEach { subject ->
-                            SimpleSubjectCard(subjectModel = subject, modifier = Modifier.padding(horizontal = 16.dp))
+                            lecturer.subjects.forEach { subject ->
+                                SimpleSubjectCard(
+                                    subjectModel = subject,
+                                    modifier = Modifier.padding(horizontal = 16.dp)
+                                )
+                            }
+
+                            Divider(
+                                thickness = 1.dp,
+                                color = Color.Gray
+                            )
                         }
-
-                        Divider(
-                            thickness = 1.dp,
-                            color = Color.Gray
-                        )
                     }
                 }
             }

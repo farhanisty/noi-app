@@ -5,6 +5,7 @@ import com.farhanisty.noi.model.LecturerModel
 import com.farhanisty.noi.model.LecturerWithSubjectsModel
 import com.farhanisty.noi.model.contact.Contact
 import com.farhanisty.noi.model.contact.ContactType
+import com.farhanisty.noi.ui.core.UiState
 import com.farhanisty.noi.ui.screen.subject.subjectScreenState
 
 enum class FilterLecturerOptions(val label: String){
@@ -18,7 +19,8 @@ data class LecturerScreenState(
     var searchQuery: String = "",
     val filterLecturerList: List<FilterLecturerOptions> = FilterLecturerOptions.entries,
     var activeFilter: FilterLecturerOptions = FilterLecturerOptions.ALL,
-    var isDrawerOpen: Boolean = false
+    var isDrawerOpen: Boolean = false,
+    val uiState: UiState<List<LecturerWithSubjectsModel>> = UiState.Loading
 )
 
 val lecturerScreenState = LecturerScreenState(

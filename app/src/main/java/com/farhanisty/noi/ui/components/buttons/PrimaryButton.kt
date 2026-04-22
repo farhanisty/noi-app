@@ -1,5 +1,6 @@
 package com.farhanisty.noi.ui.components.buttons
 
+import android.hardware.lights.Light
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -13,12 +14,13 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.farhanisty.noi.R
+import com.farhanisty.noi.ui.theme.LightPink
 import com.farhanisty.noi.ui.theme.Pink
 import com.farhanisty.noi.ui.theme.dark
 import com.farhanisty.noi.ui.theme.light
 
 @Composable
-fun PrimaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun PrimaryButton(text: String, isEnable: Boolean = true, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         border = BorderStroke(0.dp, dark),
@@ -30,9 +32,10 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Un
         colors = ButtonColors(
             contentColor = Pink,
             containerColor = Pink,
-            disabledContentColor = Pink,
-            disabledContainerColor = Pink
+            disabledContentColor = LightPink,
+            disabledContainerColor = LightPink
         ),
+        enabled = isEnable,
         modifier = modifier
     ) {
         Text(
